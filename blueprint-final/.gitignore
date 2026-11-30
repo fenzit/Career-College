@@ -1,0 +1,9 @@
+/source/
+/site/screenshots/
+/*.zip
+/audit/*
+!/audit/routes.html
+!/audit/scenarios.html
+!/audit/routes-results.json
+!/audit/scenarios-results.json
+/package/

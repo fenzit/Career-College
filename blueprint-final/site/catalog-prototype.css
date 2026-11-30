@@ -1,0 +1,102 @@
+.catalog-prototype-switcher {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 16px;
+}
+.catalog-prototype-switcher .btn { padding-inline: 10px; }
+.results .catalog-listing { gap: 6px; padding: 16px 20px; border-radius: 8px; box-shadow: none; }
+.catalog-listing-heading { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; }
+.catalog-listing-heading h3 { font-size: 21px; line-height: 1.25; letter-spacing: -.02em; }
+.catalog-listing-heading .bookmark { margin: -7px -8px -7px 0; }
+.catalog-listing-pay { font-size: 18px; font-weight: 700; }
+.catalog-listing-company { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; }
+.catalog-company-identity { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 8px; min-width: 0; }
+.catalog-company-identity .square, .catalog-company-logo { width: 30px; height: 30px; border-radius: 4px; font-size: 11px; flex: none; object-fit: contain; }
+.catalog-company-city { color: var(--muted); font-size: 14px; }
+.catalog-listing-facts { display: flex; flex-wrap: wrap; gap: 4px 14px; padding: 0; list-style: none; color: var(--muted); font-size: 13px; }
+.catalog-listing-facts li { margin: 0; }
+.catalog-listing-footer { margin-top: 6px; gap: 8px; }
+.catalog-listing-footer .actions { gap: 8px; }
+.catalog-row-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.catalog-row-actions .btn, .catalog-listing-footer .btn { min-height: 44px; }
+.catalog-row-actions .btn:not(.icon-btn) { padding-inline: 10px; }
+.catalog-prototype-preview {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  align-items: start;
+  gap: 12px;
+}
+.catalog-prototype-choices,
+.catalog-prototype-table {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: auto;
+}
+.catalog-prototype-choices button {
+  display: grid;
+  gap: 4px;
+  width: 100%;
+  min-width: 0;
+  padding: 12px;
+  border: 0;
+  border-inline-start: 3px solid transparent;
+  background: var(--paper);
+  color: var(--ink);
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+.catalog-prototype-choices button + button { border-top: 1px solid var(--line); }
+.catalog-prototype-choices button[aria-pressed="true"] {
+  border-inline-start-color: var(--accent);
+  background: var(--tint);
+}
+.catalog-prototype-choices button:focus-visible { outline-offset: -4px; }
+.catalog-prototype-choices span, .catalog-prototype-table small {
+  font-size: 13px;
+  color: var(--muted);
+}
+.catalog-prototype-table table { width: 100%; border-collapse: collapse; }
+.catalog-prototype-table th,
+.catalog-prototype-table td { padding: 12px; text-align: start; vertical-align: top; }
+.catalog-prototype-table thead { background: var(--tint); font-size: 13px; color: var(--text); }
+.catalog-prototype-table tbody tr { border-top: 1px solid var(--line); }
+.catalog-prototype-table tbody tr:hover { background: var(--canvas); }
+.catalog-prototype-table small { display: block; margin-top: 4px; font-weight: 400; }
+.catalog-prototype-table th .catalog-company-identity { display: flex; margin-top: 6px; font-size: 13px; font-weight: 400; }
+.catalog-prototype-table td { overflow-wrap: anywhere; }
+.catalog-prototype-table th { overflow-wrap: anywhere; }
+.catalog-field-label { display: block; margin: 0 0 5px; font-size: 13px; font-weight: 650; line-height: 1.4; }
+.catalog-search-field, .home-query { min-width: 0; }
+.search:has(.catalog-search-field) { align-items: end; }
+.home-search #home-search { align-items: flex-end; }
+.home-search #home-search .home-query { flex: 1 1 0; }
+.home-search #home-search input { width: 100%; }
+.catalog-sort-field { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.catalog-sort-field .catalog-field-label { margin: 0; }
+.catalog-skeleton { min-width: 0; display: grid; gap: 12px; }
+.catalog-skeleton span { display: block; width: 72%; height: 12px; border-radius: 4px; background: var(--line); }
+.catalog-skeleton span:first-child { width: 54%; height: 20px; }
+.catalog-skeleton span:nth-child(3) { width: 90%; }
+.catalog-skeleton span:last-child { width: 38%; height: 34px; }
+.catalog-table-skeleton .catalog-skeleton { border: 0; border-bottom: 1px solid var(--line); border-radius: 0; }
+
+/* Compact keeps its information-dense table on desktop, with all actions
+   retained in an accessible card-like row at narrower widths. */
+@media (max-width: 980px) {
+  .catalog-prototype-table { overflow: visible; }
+  .catalog-prototype-table table { min-width: 0; display: block; }
+  .catalog-prototype-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .catalog-prototype-table tbody { display: block; }
+  .catalog-prototype-table tbody tr { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px 14px; padding: 14px; }
+  .catalog-prototype-table th, .catalog-prototype-table td { padding: 0; display: block; min-width: 0; }
+  .catalog-prototype-table tbody th, .catalog-prototype-table td:last-child { grid-column: 1/-1; }
+  .catalog-prototype-table td:nth-child(4) { grid-column: 1/-1; }
+  .catalog-row-actions { gap: 8px; }
+}
+@media (max-width: 690px) {
+  .catalog-prototype-preview { grid-template-columns: minmax(0, 1fr); }
+  .catalog-sort-field { gap: 6px; }
+  .catalog-listing-footer .actions { flex-wrap: wrap; }
+}

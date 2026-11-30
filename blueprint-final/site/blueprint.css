@@ -1,0 +1,166 @@
+/* Extend the approved Blueprint from base.css and variants.css to every route.
+   Original hero/line rules remain unchanged; tokens below bridge the app UI. */
+.blueprint{--accent:#a9d4ff;--accent-hover:#0a568f;--text:#dcebf7;--tint:#193956;--paper:#0f253c;--canvas:#0b1b2e;--error:#ffb1bc;--error-bg:#472635;--green:#a6e8ce;--green-bg:#153b3a;--amber:#ffe0a0;--amber-bg:#473c28;--shadow:none;--radius:2px;font-family:Golos,Arial,sans-serif;background:var(--bg);overflow-wrap:anywhere}
+.blueprint h1,.blueprint h2,.blueprint h3{font-family:var(--heading);line-height:1.2}
+.blueprint h3,.blueprint .card h3{font-family:Golos,Arial,sans-serif;font-size:19px;letter-spacing:-.015em}
+.blueprint .header{border-color:var(--line)}
+.blueprint .header-inner{min-height:75px;gap:16px}
+.blueprint .brand strong{font-size:15px;letter-spacing:-.025em}
+.blueprint .brand small{font-size:11px}
+.blueprint header .nav{gap:18px;flex-wrap:wrap}
+.blueprint header .nav a{font-size:13px}
+.blueprint .header-actions{min-width:0;gap:6px}
+.blueprint .header-actions .btn{padding-inline:12px;font-size:13px}
+.blueprint .header-actions .icon-btn{padding:0}
+.blueprint .header-actions .bp-account-initial{font:650 13px/1 var(--mono)}
+.blueprint .btn{border-radius:2px;background:var(--soft);color:var(--link);min-height:44px;box-shadow:none}
+.blueprint .btn:hover{background:#25496b;color:var(--ink)}
+.blueprint .btn.primary,.blueprint .cta{background:var(--brand);color:#fff;border:1px solid #77abd6}
+.blueprint .btn.primary:hover,.blueprint .cta:hover{background:#0a568f;color:white}
+.blueprint .btn.outline{background:transparent;border:1px solid var(--line);color:var(--link)}
+.blueprint .btn.outline:hover{background:var(--soft);border-color:var(--link)}
+.blueprint .btn.ghost{background:transparent;color:var(--link)}
+.blueprint .btn.ghost:hover{background:var(--soft)}
+.blueprint .btn.danger{background:var(--error-bg);color:var(--error);border-color:#935164}
+.blueprint .btn:disabled,.blueprint .btn[aria-disabled=true]{background:#182b3d;border-color:#3e5c77;color:#a2b6ca;cursor:default}
+.blueprint .bookmark[aria-pressed=true],.blueprint .step-list .current{background:var(--brand);color:white;border:1px solid #77abd6}
+.blueprint .header .mobile-nav{border-top:0}
+.blueprint .footer{background:#091626;border-color:var(--line);margin-top:0}
+.blueprint .skip{background:var(--surface);color:var(--ink)}
+.blueprint :focus-visible{outline-color:var(--focus)}
+.blueprint .panel,.blueprint .card{border-color:var(--line);background:var(--surface);border-radius:2px;box-shadow:none;padding:18px}
+.blueprint .table{padding:0}
+.blueprint .square,.blueprint .avatar,.blueprint .chip,.blueprint .info,.blueprint .message,.blueprint .option,.blueprint .sidebar a,.blueprint .tabs button,.blueprint .toast,.blueprint .project-art{border-radius:2px}
+.blueprint .chip.neutral,.blueprint .square.light{background:var(--soft);color:var(--text)}
+.blueprint .square.blue{background:var(--brand);color:white}
+.blueprint .chip.green{background:var(--green-bg);color:var(--green)}
+.blueprint .chip.amber{background:var(--amber-bg);color:var(--amber)}
+.blueprint .chip.red{background:var(--error-bg);color:var(--error)}
+.blueprint .info{border-color:var(--line)}
+.blueprint .info.amber{border-color:#92764b}
+.blueprint .info.error{border-color:#935164}
+.blueprint .card-footer{border-color:var(--line)}
+.blueprint .field input:not([type=checkbox]),.blueprint .field textarea,.blueprint .field select,.blueprint .sort,.blueprint .search input{border-color:var(--line);background:var(--surface);color:var(--ink);border-radius:2px}
+.blueprint .field input[type=checkbox],.blueprint input[type=radio]{width:17px;height:17px;min-height:0;padding:0}
+.blueprint .field .field-error{color:var(--error)}
+.blueprint .page{background:var(--bg);padding-block:30px 46px}
+.blueprint .page-head h1{font-size:clamp(24px,3.1vw,40px);letter-spacing:-.045em}
+.blueprint .panel h2,.blueprint .section-head h2,.blueprint .work-head h2{font-size:clamp(18px,2vw,23px);letter-spacing:-.035em}
+.blueprint .section{padding-block:28px}
+.blueprint .project-art{border-color:var(--line);background-color:#112c45;background-image:linear-gradient(90deg,#40698b44 1px,transparent 1px),linear-gradient(#40698b44 1px,transparent 1px);background-size:24px 24px}
+.blueprint dialog{background:var(--surface);border-radius:2px;border-color:var(--line);box-shadow:none;padding:20px}
+.blueprint dialog .dialog-head{padding-right:0;align-items:start;flex-wrap:nowrap}
+.blueprint dialog .dialog-head h2{font-size:21px;min-width:0}
+.blueprint dialog .dialog-close{position:static;width:44px;min-height:44px;flex:none;color:var(--link);background:transparent}
+.blueprint .toast{background:var(--brand);border:1px solid #77abd6;color:white}
+.blueprint .notification-button b{background:var(--brand);color:white}
+.blueprint .skeleton{background:#193956;border:1px solid var(--line);animation:none}
+.blueprint .project-art img{border-radius:2px}
+.blueprint .profile-photo{border-radius:2px}
+.blueprint .work-head{margin-bottom:0}
+.blueprint .work-head .page-head{margin-bottom:6px}
+.blueprint .hero-copy{padding-block:0}
+.blueprint .hero-copy>.hero-deck{font-size:16px;max-width:490px;margin-top:20px;margin-bottom:0}
+.blueprint .hero-actions{flex-wrap:wrap;gap:8px}
+.blueprint .hero-actions .btn{min-height:49px}
+.blueprint .plan-steps li+li{margin-top:0}
+.blueprint .bp-home-block{margin-top:36px}
+.blueprint .bp-home-block:last-child{margin-bottom:40px}
+.blueprint .bp-latest .offer-line .line-title h3{line-height:1.3}
+.blueprint .line-title .open-offer{min-height:30px;font-size:18px;color:var(--ink);display:inline-flex;gap:8px;align-items:baseline}
+.blueprint .line-title .open-offer:hover{color:var(--link)}
+.blueprint .line-title .open-offer .icon{font-size:11px;color:var(--link)}
+.blueprint .bp-company-name{display:flex;gap:7px;align-items:center;flex-wrap:wrap;line-height:1.3}
+.blueprint .bp-company-name a{color:var(--muted)}
+.blueprint .bp-company-mark{display:inline-grid;place-items:center;flex:none;width:26px;height:26px;border-radius:2px;background:var(--soft);color:var(--link);font:650 11px/1 var(--mono);object-fit:contain}
+.blueprint .bp-latest .bp-company-mark{width:21px;height:21px;font-size:10px}
+.blueprint .blueprint-catalog{padding-bottom:40px}
+.blueprint .blueprint-catalog .catalog-heading h1{font-size:clamp(28px,3.6vw,56px);line-height:1.13;letter-spacing:-.048em}
+.blueprint .catalog-heading .eyebrow{color:var(--link);font:600 12px/1.3 var(--mono);margin:0}
+.blueprint .blueprint-catalog-top{grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr)}
+.blueprint .blueprint-catalog-top .search{margin:0;padding:7px;background:#19344d;border:1px solid var(--line)}
+.blueprint .catalog-field-label{color:var(--text)}
+.blueprint .bp-filter-toggle{display:none}
+.blueprint .bp-filter-panel .panel{background:var(--bg);padding:0;border:0}
+.blueprint .bp-filter-panel h2{font-family:var(--body);font-size:16px}
+.blueprint .bp-filter-panel .form{grid-template-columns:repeat(4,minmax(0,1fr));align-items:end;gap:13px}
+.blueprint .bp-filter-panel .form .actions{align-self:end;gap:8px}
+.blueprint .bp-filter-panel{margin-bottom:20px}
+.blueprint .bp-full-row{row-gap:9px}
+.blueprint .bp-row-meta{display:block;font:400 12px/1.45 Golos,Arial,sans-serif;color:var(--muted);margin-top:3px}
+.blueprint .bp-full-row .bp-row-actions{grid-column:1/-1;border-top:1px dashed #3e5c7780;padding-top:7px;gap:8px}
+.blueprint .bp-row-actions .btn{min-height:38px;padding:7px 12px;font-size:13px}
+.blueprint .bp-row-actions .icon-btn{min-height:44px;width:44px;padding:0}
+.blueprint .bp-row-actions .bookmark{margin-left:auto}
+.blueprint .bp-sort-row{display:flex;gap:8px}
+.blueprint .results-count{margin:0}
+.blueprint .catalog-skeleton span{background:#254763}
+.blueprint .bp-role-nav{display:flex;gap:5px;flex-wrap:wrap;padding-block:11px;border-bottom:1px solid var(--line);margin-top:9px}
+.blueprint .bp-role-nav a{display:flex;align-items:center;gap:6px;padding:8px 10px;color:var(--muted);min-height:40px;font-size:13px;border-left:2px solid transparent}
+.blueprint .bp-role-nav a[aria-current=page]{background:var(--soft);border-color:var(--link);color:var(--link)}
+.blueprint .bp-role-nav a:hover{color:var(--link);background:var(--soft)}
+.blueprint .bp-profile-top{margin-bottom:22px}
+.blueprint .bp-profile-top .eyebrow{color:var(--link)}
+.blueprint .bp-profile-layout{display:grid;grid-template-columns:minmax(220px,270px) minmax(0,1fr);gap:26px;align-items:start}
+.blueprint .bp-profile-aside{align-items:start}
+.blueprint .bp-photo-panel{padding:0;overflow:hidden}
+.blueprint .bp-profile-photo{width:100%;height:220px;object-fit:cover;object-position:center;display:grid;place-items:center;background-color:#102a43;background-image:linear-gradient(90deg,#40698b44 1px,transparent 1px),linear-gradient(#40698b44 1px,transparent 1px);background-size:24px 24px;border-bottom:1px solid var(--line)}
+.blueprint .bp-profile-initials{font:650 62px/1 Unbounded,Golos,sans-serif;color:var(--link)}
+.blueprint .bp-profile-initials span{padding:24px;border:1px solid #78a4c9}
+.blueprint .bp-photo-details{display:grid;gap:9px;padding:16px}
+.blueprint .bp-photo-details p{font-size:14px;margin:0}
+.blueprint .bp-profile-aside .panel h2{font-size:18px;margin:0}
+.blueprint .bp-profile-aside .panel p{margin:0}
+.blueprint .bp-large-number{font:600 26px/1.2 var(--mono);color:var(--link)}
+.blueprint .bp-profile-title{display:grid;gap:10px;padding:0 0 12px;border-bottom:1px dashed var(--line)}
+.blueprint .bp-profile-title h1{font-size:clamp(26px,3.1vw,39px);letter-spacing:-.04em;min-width:0}
+.blueprint .bp-profile-job{font-size:20px;font-weight:650;color:var(--text);margin:0}
+.blueprint .bp-profile-main{min-width:0;gap:16px}
+.blueprint .bp-profile-title .actions{margin-top:5px}
+.blueprint .bp-search-settings .split{margin-bottom:14px}
+.blueprint .bp-search-settings h2{margin:0}
+.blueprint .bp-facts{margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.blueprint .bp-facts dt{font-size:12px;color:var(--muted);margin-bottom:5px}
+.blueprint .bp-facts dd{font-size:14px;margin:0}
+.blueprint .bp-resume-sheet>.split{padding-bottom:10px;border-bottom:1px solid var(--line)}
+.blueprint .bp-resume-sheet h2{margin:0}
+.blueprint .bp-resume-block{display:grid;grid-template-columns:minmax(125px,.28fr) minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.blueprint .bp-resume-block:last-child{padding-bottom:0;border:0}
+.blueprint .bp-resume-block h3{font-size:15px;color:var(--muted);padding-top:3px}
+.blueprint .bp-resume-value p{font-size:15px;white-space:pre-line;margin:0;line-height:1.6}
+.blueprint .bp-record{padding-block:10px;display:grid;gap:8px;border-bottom:1px dashed var(--line)}
+.blueprint .bp-record:last-child{border-bottom:0}
+.blueprint .bp-record .meta{font-size:12px;display:block}
+.blueprint .bp-repeat-group{display:grid;gap:12px}
+.blueprint .bp-repeat-row{border:1px solid var(--line);padding:14px;border-radius:2px;background:var(--bg);display:grid;gap:8px}
+.blueprint .bp-repeat-row .split{border-bottom:1px dashed var(--line);padding-bottom:8px}
+.blueprint .bp-repeat-row h3{font-size:15px;margin:0}
+.blueprint .bp-repeat-row .grid{gap:12px}
+.blueprint .bp-repeat-group .btn{justify-self:start}
+@media(max-width:1050px){.blueprint .header .nav{gap:10px}.blueprint .header-actions .btn{padding-inline:8px}.blueprint .bp-filter-panel .form{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:880px){.blueprint .header-inner{min-height:65px;flex-wrap:nowrap}.blueprint .header .nav{display:none}.blueprint .header-actions .desktop{display:none}.blueprint .header .mobile-nav:not([hidden]){display:grid;order:unset;width:calc(100% - 34px);gap:6px}.blueprint .header .mobile-nav a{font-size:14px}.blueprint .header-inner>.brand{margin-top:0}.blueprint .bp-profile-layout{grid-template-columns:minmax(175px,220px) minmax(0,1fr);gap:18px}.blueprint .bp-facts{grid-template-columns:1fr}.blueprint .bp-resume-block{grid-template-columns:1fr;gap:7px}.blueprint .bp-role-nav{gap:2px}.blueprint .bp-role-nav a{padding:7px 8px}.blueprint .bp-filter-panel .form{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.blueprint .blueprint-catalog-top{grid-template-columns:minmax(0,1fr);gap:17px}.blueprint .bp-full-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.blueprint .offer-line .line-location{grid-row:3;grid-column:1}.blueprint .offer-line .line-pay{grid-row:3;grid-column:2}.blueprint .bp-full-row .bp-row-actions{grid-row:4}.blueprint .bp-full-row>div:nth-child(2){grid-column:1/-1}.blueprint .bp-full-row>div:nth-child(2) .bp-row-meta{display:inline-block;margin-right:12px}.blueprint .bp-full-row .offer-type{margin-bottom:3px}.blueprint .hero-copy h1{font-size:clamp(31px,8.35vw,54px)}.blueprint .bp-profile-photo{height:180px}}
+@media(max-width:690px){.blueprint .wrap{width:calc(100% - 34px)}.blueprint .header-inner{gap:8px}.blueprint .brand strong{font-size:13px}.blueprint .brand small{font-size:10px}.blueprint .header-actions{gap:3px}.blueprint .header-actions .btn{padding-inline:0}.blueprint .bp-filter-toggle{display:inline-flex}.blueprint .bp-filter-panel .form{grid-template-columns:minmax(0,1fr);gap:11px}.blueprint .bp-filter-panel .filters:not(.is-open){display:none}.blueprint .bp-filter-panel{margin-bottom:10px}.blueprint .toolbox{align-items:start}.blueprint .bp-profile-layout{grid-template-columns:1fr;gap:16px}.blueprint .bp-profile-aside{grid-template-columns:1fr 1fr;gap:10px}.blueprint .bp-photo-panel{grid-column:1/-1;display:grid;grid-template-columns:116px minmax(0,1fr);align-items:stretch}.blueprint .bp-profile-photo{height:100%;min-height:145px;border-bottom:0;border-right:1px solid var(--line)}.blueprint .bp-profile-initials{font-size:30px}.blueprint .bp-profile-initials span{padding:9px}.blueprint .bp-photo-details{padding:10px;gap:6px}.blueprint .bp-profile-aside>.panel{padding:12px}.blueprint .bp-profile-aside>.bp-photo-panel{padding:0}.blueprint .bp-profile-aside .panel h2{font-size:15px}.blueprint .bp-profile-aside .panel p{font-size:12px}.blueprint .bp-profile-aside .btn{font-size:12px;padding:8px;min-height:44px}.blueprint .bp-profile-title h1{font-size:28px}.blueprint .bp-profile-main .panel{padding:14px}.blueprint .bp-role-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}.blueprint .bp-role-nav a{font-size:12px}.blueprint .bp-row-actions .btn{min-height:44px}.blueprint .bp-row-actions .bookmark{margin-left:0}.blueprint .bp-row-actions{gap:6px}.blueprint .bp-filter-panel .panel{padding:10px;border:1px solid var(--line)}.blueprint .bp-home-block{margin-top:26px}.blueprint .bp-home-block .section-title h2{font-size:23px}.blueprint .bp-profile-aside .meta{font-size:12px}}
+
+/* Usability adjustments after viewing the original-sized screens. */
+.blueprint main:focus{outline:none}
+.blueprint .blueprint-catalog .catalog-heading h1{font-size:clamp(29px,3vw,46px);line-height:1.17}
+.blueprint .bp-filter-toggle{display:inline-flex}
+.blueprint .bp-tool-actions{display:flex;flex-wrap:wrap;align-items:end;gap:12px}
+.blueprint .bp-filter-panel .filters:not(.is-open){display:none}
+.blueprint .bp-filter-panel:has(.filters:not(.is-open)){margin-bottom:0}
+.blueprint .bp-filter-panel .filters.is-open{border:1px solid var(--line);padding:14px;margin-bottom:16px}
+.blueprint .bp-role-toggle{display:none}
+.blueprint .bp-role-menu{margin-top:9px}
+@media(max-width:760px){.blueprint .blueprint-catalog .catalog-heading h1{font-size:clamp(28px,6.8vw,39px)}.blueprint .bp-tool-actions{width:100%;justify-content:space-between}.blueprint .bp-tool-actions .city-control{flex:1;min-width:140px}.blueprint .bp-role-toggle{display:inline-flex}.blueprint .bp-role-nav:not(.is-open){display:none}.blueprint .bp-role-nav{grid-template-columns:repeat(2,minmax(0,1fr));display:grid}.blueprint .bp-profile-top{border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:16px}}
+@media(max-width:690px){
+ .blueprint .bp-profile-layout{display:flex;flex-direction:column}
+ .blueprint .bp-profile-main,.blueprint .bp-profile-aside{display:contents}
+ .blueprint .bp-profile-layout>*{width:100%;min-width:0}
+ .blueprint .bp-profile-title{order:0}
+ .blueprint .bp-photo-panel{order:1;width:100%}
+ .blueprint .bp-search-settings{order:2;width:100%}
+ .blueprint .bp-profile-main>.tabs{order:3;width:100%}
+ .blueprint .bp-profile-main>:not(.bp-profile-title):not(.bp-search-settings):not(.tabs){order:4;width:100%}
+ .blueprint .bp-profile-aside>.panel:not(.bp-photo-panel){order:5;width:100%}
+}
