@@ -1,0 +1,116 @@
+<!doctype html><meta charset="utf-8"><style>body{margin:0}iframe{border:0}</style><pre id="report"></pre><script>
+const delay=ms=>new Promise(r=>setTimeout(r,ms)),report=[];
+async function run(w,h){
+ const f=document.createElement('iframe');f.width=w;f.height=h;f.src='../site/index.html';
+ const loaded=new Promise(r=>{f.onload=r;setTimeout(r,2000)});document.body.append(f);await loaded;
+ const win=f.contentWindow,d=f.contentDocument;
+ const ev=expression=>win.eval(expression);
+ let current='';
+ const q=s=>d.querySelector(s);
+ const all=s=>[...d.querySelectorAll(s)];
+ const text=selector=>(q(selector)?.textContent||'').replace(/\s+/g,' ').trim();
+ const check=(v,m)=>{if(!v)throw new Error(m)};
+ const click=async s=>{const a=all(s).find(x=>x.getClientRects().length&&!x.disabled);check(a,'No visible control '+s);a.click();await delay(100);return a};
+ const nav=async path=>{ev('dirty=false');win.location.hash='#/'+path;await delay(100);ev('readRoute();render()');await delay(30);};
+ const switchRole=async(role,path,id)=>{ev('dirty=false;state.role='+JSON.stringify(role)+(id&&role==='company'?';state.companyId='+JSON.stringify(id):id&&role==='student'?';state.studentId='+JSON.stringify(id):''));await nav(path)};
+ const reset=async(role,path)=>{ev('state=structuredClone(DEMO);dirty=false;nextAfterLogin=""');await switchRole(role,path)};
+ const fill=(form,values)=>{const f=q(form);check(f,'Form missing '+form);for(const [k,v] of Object.entries(values)){let x=f.elements[k];check(x,'Missing field '+k);if(!x.dispatchEvent||x.type==='radio'){x=[...f.elements].find(e=>e.type==='radio'&&e.name===k&&e.value===v);check(x,'Radio missing '+k);x.checked=true;}else if(x.type==='checkbox')x.checked=!!v;else x.value=v;x.dispatchEvent(new win.Event('input',{bubbles:true}));}};
+ const submit=async(form,selector='button[type=submit]')=>{const f=q(form);check(f,'Form unavailable '+form);const b=f.querySelector(selector);check(b&&!b.disabled,'Submit unavailable '+selector);f.requestSubmit(b);await delay(130);};
+ const modal=async values=>{if(values)fill('dialog form',values);await submit('dialog form');};
+ const expectPath=p=>check(win.location.hash==='#/'+p,'Expected '+p+' got '+win.location.hash);
+ const expectText=t=>check(text('main').includes(t),'Text missing: '+t);
+ const width=()=>check(d.documentElement.scrollWidth<=win.innerWidth,'Horizontal overflow');
+ async function scenario(name,fn){current=name;try{await fn();width();report.push({w,h,name,ok:true})}catch(e){report.push({w,h,name,ok:false,error:String(e),route:win.location.hash,heading:text('main h1')});}document.querySelector('#report').textContent=JSON.stringify(report);}
+ const requiredValues={first:'Дана',last:'Ахметова',email:'dana.audit@example.com',specialty:'Программное обеспечение',course:'2 курс',group:'ПО-21',password:'DemoTest123!',repeat:'DemoTest123!',agree:true};
+ await scenario('1. Регистрация студента → резюме → проект',async()=>{
+   await reset('guest','');await click('main a[href="#/register/student"]');expectPath('register/student');fill('form[data-form=register]',requiredValues);await submit('form[data-form=register]');expectPath('verify');await click('[data-do=verify-account]');expectPath('student/approval');await click('main a[href="#/student/resume"]');
+   fill('form[data-form=resume]',{city:'Алматы',title:'Тестировщик',about:'Проверяю учебные приложения.',skills:'HTML, тест-кейсы',interests:'Стажировка'});await submit('form[data-form=resume]');expectPath('student/profile');expectText('Дана Ахметова');
+   await click('main a[href="#/student/project-edit"]');fill('form[data-form=project]',{title:'Учебный прототип',category:'Веб-приложение',description:'Проверка интерфейса',task:'Проверить навигацию',contribution:'Составила набор тестов'});await submit('form[data-form=project]','button[value=publish]');check(win.location.hash.startsWith('#/student/project/'),'project page not opened');
+   check(ev("studentProjects(getStudent(),true).some(p=>p.title==='Учебный прототип')"),'project not saved');
+ });
+ await scenario('2. Поиск, фильтр, гостевой вход, отклик и переписка',async()=>{
+   await reset('guest','offers');await click('[data-do=bp-type][data-id=intern]');check(ev("memory.filters.type===TYPES[1]"),'quick type filter');
+   await click('[data-do=open-filters]');check(q('#filters').classList.contains('is-open'),'filters not open');
+   const filter=q('form[data-form=filters]');check(filter,'filter form missing');fill('form[data-form=filters]',{city:'Кызылорда'});await submit('form[data-form=filters]');
+   fill('form[data-form=search]',{q:'Frontend'});await submit('form[data-form=search]');expectText('Найдено предложений: 1');
+   await click('main [data-do=apply][data-id=frontend]');check(q('dialog').open&&text('#dialog-title')==='Требуется вход','guest modal');await click('dialog [data-do=close-modal]');
+   await switchRole('student','offers');await click('main [data-do=apply][data-id=frontend]');await modal({message:'Хочу поучаствовать в стажировке.'});expectPath('student/applications');
+   const id=ev("matchingInteraction('apply','frontend').id");await nav('student/thread/'+id);fill('form[data-form=message]',{message:'Готова обсудить график.'});await submit('form[data-form=message]');expectText('Готова обсудить график.');
+ });
+ await scenario('3. Приглашение → собеседование → подтверждение',async()=>{
+   await reset('student','student/invitations');await click('[data-do=interested][data-id=example-invite]');expectPath('student/thread/example-invite');
+   await switchRole('company','company/thread/example-invite');await click('[data-do=interview]');await modal({date:'2026-12-02',time:'14:00',zone:'UTC+5 (Кызылорда)',format:'Онлайн',address:'Видеозвонок по согласованию'});check(ev("myInteractions().find(x=>x.id==='example-invite').interview.status==='Ожидает подтверждения'"),'interview not set');
+   await switchRole('student','student/thread/example-invite');await click('[data-do=interview-answer][data-id="example-invite|confirm"]');expectText('Подтверждено');
+ });
+ await scenario('4. Регистрация компании → профиль ожидания',async()=>{
+   await reset('guest','register/company');fill('form[data-form=register]',{title:'Demo Studio',area:'Разработка ПО',city:'Алматы',representative:'Дана Ахметова',position:'Руководитель',email:'company.audit@example.com',phone:'+7 700 000 00 99',description:'Команда учебных проектов',password:'DemoTest123!',repeat:'DemoTest123!',agree:true});await submit('form[data-form=register]');expectPath('verify');await click('[data-do=verify-account]');expectPath('company/approval');check(ev('getCompany().status===S.pending'),'company not pending');
+   await click('main a[href="#/company/edit"]');expectPath('company/edit');
+ });
+ await scenario('5. Публикация через четыре шага и одобрение',async()=>{
+   await reset('company','company/offer-edit');fill('form[data-form=wizard]',{type:'Стажировка',title:'Учебная стажировка',track:'Разработка',city:'Алматы',format:'Гибрид',employment:'Частичная занятость'});await submit('form[data-form=wizard]','button[value=next]');
+   fill('form[data-form=wizard]',{description:'Демо-описание',tasks:'Сверстать экран',skills:'HTML, CSS',experience:'Без опыта'});await submit('form[data-form=wizard]','button[value=next]');
+   fill('form[data-form=wizard]',{pay:'Оплачиваемые',amount:'80 000 ₸',schedule:'По согласованию',duration:'2 месяца'});await submit('form[data-form=wizard]','button[value=next]');await click('[data-do=wizard-send]');
+   const id=ev("state.offers.find(x=>x.title==='Учебная стажировка')?.id");check(id,'No pending offer');check(ev("getOffer("+JSON.stringify(id)+").status===S.pending"),'pending status');
+   await switchRole('coordinator','coordinator/offer/'+id);await click('[data-do=moderate-publish]');await modal();check(ev("getOffer("+JSON.stringify(id)+").status===S.published"),'not published');
+   await switchRole('guest','offers/'+id);expectText('Учебная стажировка');
+ });
+ await scenario('6. Каталог студентов → профиль → проект → приглашение',async()=>{
+   await reset('company','company/students');fill('form[data-form=search]',{q:'Мирас'});await submit('form[data-form=search]');
+   await click('main a[href="#/company/student/miras"]');expectText('Мирас Оспанов');await click('.tabs [data-id=portfolio]');await click('main a[href="#/company/project/library"]');expectText('Каталог библиотеки');
+   await click('[data-do=invite][data-id=miras]');await modal({offer:'frontend',message:'Приглашаем на обсуждение проекта.'});expectPath('company/invitations');check(ev("myInteractions('invite').some(x=>x.student==='miras'&&x.offer==='frontend')"),'invite not saved');
+ });
+ await scenario('7. Рассмотрение отклика → предложение места → принятие',async()=>{
+   await reset('company','company/thread/example-apply');await click('[data-do=place]');await modal({date:'2026-12-10',conditions:'Частичная занятость',message:'Готовы предложить место.'});check(ev("myInteractions().find(x=>x.id==='example-apply').status===S.place"),'place not sent');
+   await switchRole('student','student/thread/example-apply');await click('[data-do=place-answer][data-id="example-apply|yes"]');await modal();check(ev("myInteractions().find(x=>x.id==='example-apply').status===S.accepted"),'place not accepted');
+ });
+ await scenario('8. Координатор: компания, возврат, повтор, публикация',async()=>{
+   await reset('coordinator','coordinator/company/delta');await click('[data-do=account-approve]');await modal();check(ev("getCompany('delta').status===S.confirmed"),'company not approved');
+   await nav('coordinator/offer/data');await click('[data-do=moderate-revision]');await modal({reason:'Уточните график.'});check(ev("getOffer('data').status===S.revision"),'offer not revised');
+   await switchRole('company','company/offer-edit/data','delta');await submit('form[data-form=wizard]','button[value=next]');await submit('form[data-form=wizard]','button[value=next]');fill('form[data-form=wizard]',{schedule:'С учётом занятий'});await submit('form[data-form=wizard]','button[value=next]');await click('[data-do=wizard-send]');check(ev("getOffer('data').status===S.pending"),'resubmit failed');
+   await switchRole('coordinator','coordinator/offer/data');await click('[data-do=moderate-publish]');await modal();check(ev("getOffer('data').status===S.published"),'not published after revision');
+ });
+ await scenario('9. Видимость и права просмотра',async()=>{
+   await reset('student','student/profile');await click('[data-do=visibility]');fill('dialog form',{visibility:'hidden'});await modal();expectText('Не ищу предложения');check(ev('getStudent().visible===false'),'visibility not saved');
+   await switchRole('company','company/students','orda');check(!text('main').includes('Айгерим Сеитова'),'hidden profile still in search');
+   await switchRole('guest','student/profile');check(text('main').includes('нет доступа'),'guest profile visible');
+ });
+ await scenario('10. Отрицательные исходы',async()=>{
+   await reset('student','student/invitations');await click('[data-do=decline-invite]');await modal({comment:'Нет возможности.'});check(ev("myInteractions().find(x=>x.id==='example-invite').status===S.noInvite"),'decline failed');
+   await nav('student/applications');await click('[data-do=withdraw][data-id=example-apply]');await modal();check(ev("myInteractions().find(x=>x.id==='example-apply').status===S.withdrawn"),'withdraw failed');
+   await reset('company','company/thread/example-apply');await click('[data-do=refuse]');await modal({message:'Спасибо за отклик.'});check(ev("myInteractions().find(x=>x.id==='example-apply').status===S.rejected"),'refusal failed');
+   await nav('company/offer/frontend');await click('[data-do=offer-close]');await modal();check(ev("getOffer('frontend').status===S.closed"),'close failed');await switchRole('guest','offers/frontend');check(q('[data-do=apply]').disabled,'closed apply enabled');
+   await nav('register/student');await submit('form[data-form=register]');check(q('input[aria-invalid=true]'),'form missing validation');
+ });
+ await scenario('11. Резюме: повторяемые записи и вкладки',async()=>{
+   await reset('student','student/profile');await click('a[href="#/student/resume"]');await click('[data-bp-record-add=certificate]');
+   fill('form[data-form=resume]',{'bp-certificate-0-title':'Учебный сертификат','bp-certificate-0-organization':'Демо-курс','bp-certificate-0-date':'2026-11-18','bp-certificate-0-url':'https://example.com/certificate'});await submit('form[data-form=resume]');expectPath('student/profile');
+   await click('.tabs [data-id=certificates]');expectText('Учебный сертификат');check(ev('getStudent().certificateEntries.length===1'),'certificate not stored');
+   await click('.tabs [data-id=portfolio]');expectText('Расписание колледжа');await click('.tabs [data-id=resume]');expectText('О себе');
+ });
+ await scenario('12. Контакты по согласию, ошибка каталога, пустая выдача',async()=>{
+   await reset('company','company/student/aigerim');check(!text('main').includes('aigerim@example.com'),'contact leaked');
+   await switchRole('student','student/thread/example-apply');await click('[data-do=contacts]');await modal();await switchRole('company','company/student/aigerim');expectText('aigerim@example.com');
+   await switchRole('guest','offers?state=error');check(q('[role=alert]'),'error state missing');await click('[data-do=catalog-retry]');expectText('Найдено предложений: 1');
+   await nav('offers?state=empty');await click('[data-do=clear-search]');expectText('Найдено предложений: 6');
+   await nav('offers?state=loading');check(q('.catalog-skeleton')&&q('form[data-form=search] button[type=submit]').disabled,'loading state incomplete');
+ });
+ await scenario('13. All offer filters, pagination, sort and navigation',async()=>{
+   await reset('guest','offers');
+   await click('[data-do=page][data-id="2"]');check(ev('memory.page===2'),'pagination not applied');
+   const sort=q('[data-sort]');sort.value='match';sort.dispatchEvent(new win.Event('change',{bubbles:true}));await delay(100);check(ev("memory.sort==='match'&&memory.page===1"),'sort not applied');
+   const values=ev("Object.fromEntries(offerFilters.map(([key])=>[key,catalogOffers()[0][key]]))");
+   await click('[data-do=open-filters]');fill('form[data-form=filters]',values);await submit('form[data-form=filters]');check(ev('Object.keys(memory.filters).length===7'),'not all filters applied');
+   check(ev("catalogOffers().filter(o=>matches(o,memory.filters)).length>0"),'combined filters do not match');
+   await click('[data-do=remove-filter][data-id=track]');check(ev('!memory.filters.track'),'filter removal failed');
+   const city=q('#bp-city');city.value='';city.dispatchEvent(new win.Event('change',{bubbles:true}));await delay(100);check(ev('!memory.filters.city'),'city reset failed');
+   await click('[data-do=open-filters]');await click('[data-do=clear-filters]');check(ev('Object.keys(memory.filters||{}).length===0'),'filter reset failed');
+   if(w<768){await click('[data-do=mobile-menu]');check(q('[data-do=mobile-menu]').getAttribute('aria-expanded')==='true','mobile menu not open');await click('[data-do=mobile-menu]');}
+   await reset('student','student/profile');
+   if(w<768){await click('.bp-role-toggle');check(q('#sidebar-nav').classList.contains('is-open'),'role navigation not open');}
+   await click('#sidebar-nav a[href="#/student"]');expectPath('student');await nav('student/profile');await click('main a[href="#/student/portfolio"]');expectPath('student/portfolio');
+   await click('main a[href="#/student/project/campus"]');await click('main a[href="#/student/profile"]');expectPath('student/profile');
+ });
+ f.remove();
+}
+(async()=>{for(const [w,h] of [[1366,768],[390,844]])await run(w,h);document.body.dataset.done='true'})().catch(e=>document.querySelector('#report').textContent=JSON.stringify({fatal:String(e),report}));
+</script>

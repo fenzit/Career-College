@@ -1,0 +1,1298 @@
+[
+  {
+    "role": "public",
+    "path": "",
+    "w": 1366,
+    "h": 768,
+    "heading": "Начни карьерувместес колледжем.",
+    "errors": []
+  },
+  {
+    "role": "public",
+    "path": "offers",
+    "w": 1366,
+    "h": 768,
+    "heading": "Вакансии, стажировкии практика",
+    "errors": []
+  },
+  {
+    "role": "public",
+    "path": "offers/frontend",
+    "w": 1366,
+    "h": 768,
+    "heading": "Frontend-стажёр",
+    "errors": []
+  },
+  {
+    "role": "public",
+    "path": "offers/html",
+    "w": 1366,
+    "h": 768,
+    "heading": "Практикант по вёрстке",
+    "errors": []
+  },
+  {
+    "role": "public",
+    "path": "companies",
+    "w": 1366,
+    "h": 768,
+    "heading": "Компании-партнёры",
+    "errors": []
+  },
+  {
+    "role": "public",
+    "path": "companies/orda",
+    "w": 1366,
+    "h": 768,
+    "heading": "Компания-партнёр",
+    "errors": []
+  },
+  {
+    "role": "public",
+    "path": "about",
+    "w": 1366,
+    "h": 768,
+    "heading": "О платформе",
+    "errors": []
+  },
+  {
+    "role": "public",
+    "path": "help",
+    "w": 1366,
+    "h": 768,
+    "heading": "Помощь и контакты",
+    "errors": []
+  },
+  {
+    "role": "public",
+    "path": "rules",
+    "w": 1366,
+    "h": 768,
+    "heading": "Правила использования",
+    "errors": []
+  },
+  {
+    "role": "public",
+    "path": "privacy",
+    "w": 1366,
+    "h": 768,
+    "heading": "Политика конфиденциальности",
+    "errors": []
+  },
+  {
+    "role": "public",
+    "path": "login",
+    "w": 1366,
+    "h": 768,
+    "heading": "Вход",
+    "errors": []
+  },
+  {
+    "role": "public",
+    "path": "register",
+    "w": 1366,
+    "h": 768,
+    "heading": "Выберите роль",
+    "errors": []
+  },
+  {
+    "role": "public",
+    "path": "register/student",
+    "w": 1366,
+    "h": 768,
+    "heading": "Регистрация студента",
+    "errors": []
+  },
+  {
+    "role": "public",
+    "path": "register/company",
+    "w": 1366,
+    "h": 768,
+    "heading": "Регистрация компании",
+    "errors": []
+  },
+  {
+    "role": "public",
+    "path": "recovery",
+    "w": 1366,
+    "h": 768,
+    "heading": "Восстановление пароля",
+    "errors": []
+  },
+  {
+    "role": "public",
+    "path": "verify",
+    "w": 1366,
+    "h": 768,
+    "heading": "Подтвердите электронную почту",
+    "errors": []
+  },
+  {
+    "role": "public",
+    "path": "verify/expired",
+    "w": 1366,
+    "h": 768,
+    "heading": "Ссылка устарела",
+    "errors": []
+  },
+  {
+    "role": "public",
+    "path": "verify/change",
+    "w": 1366,
+    "h": 768,
+    "heading": "Изменить почту",
+    "errors": []
+  },
+  {
+    "role": "public",
+    "path": "recovery/sent",
+    "w": 1366,
+    "h": 768,
+    "heading": "Проверьте почту",
+    "errors": []
+  },
+  {
+    "role": "public",
+    "path": "recovery/reset",
+    "w": 1366,
+    "h": 768,
+    "heading": "Установите новый пароль",
+    "errors": []
+  },
+  {
+    "role": "public",
+    "path": "map",
+    "w": 1366,
+    "h": 768,
+    "heading": "Карта прототипа",
+    "errors": []
+  },
+  {
+    "role": "public",
+    "path": "components",
+    "w": 1366,
+    "h": 768,
+    "heading": "Компоненты и состояния",
+    "errors": []
+  },
+  {
+    "role": "public",
+    "path": "offers?state=loading",
+    "w": 1366,
+    "h": 768,
+    "heading": "Вакансии, стажировкии практика",
+    "errors": []
+  },
+  {
+    "role": "public",
+    "path": "offers?state=error",
+    "w": 1366,
+    "h": 768,
+    "heading": "Вакансии, стажировкии практика",
+    "errors": []
+  },
+  {
+    "role": "public",
+    "path": "offers?state=empty-list",
+    "w": 1366,
+    "h": 768,
+    "heading": "Вакансии, стажировкии практика",
+    "errors": []
+  },
+  {
+    "role": "public",
+    "path": "offers?state=empty",
+    "w": 1366,
+    "h": 768,
+    "heading": "Вакансии, стажировкии практика",
+    "errors": []
+  },
+  {
+    "role": "student",
+    "path": "student",
+    "w": 1366,
+    "h": 768,
+    "heading": "Привет, Айгерим",
+    "errors": []
+  },
+  {
+    "role": "student",
+    "path": "student/profile",
+    "w": 1366,
+    "h": 768,
+    "heading": "Айгерим Сеитова",
+    "errors": []
+  },
+  {
+    "role": "student",
+    "path": "student/resume",
+    "w": 1366,
+    "h": 768,
+    "heading": "Редактирование резюме",
+    "errors": []
+  },
+  {
+    "role": "student",
+    "path": "student/portfolio",
+    "w": 1366,
+    "h": 768,
+    "heading": "Мои проекты",
+    "errors": []
+  },
+  {
+    "role": "student",
+    "path": "student/project-edit",
+    "w": 1366,
+    "h": 768,
+    "heading": "Новый проект",
+    "errors": []
+  },
+  {
+    "role": "student",
+    "path": "student/project/campus",
+    "w": 1366,
+    "h": 768,
+    "heading": "Расписание колледжа",
+    "errors": []
+  },
+  {
+    "role": "student",
+    "path": "student/applications",
+    "w": 1366,
+    "h": 768,
+    "heading": "Мои отклики",
+    "errors": []
+  },
+  {
+    "role": "student",
+    "path": "student/invitations",
+    "w": 1366,
+    "h": 768,
+    "heading": "Приглашения",
+    "errors": []
+  },
+  {
+    "role": "student",
+    "path": "student/thread/example-apply",
+    "w": 1366,
+    "h": 768,
+    "heading": "Практикант по вёрстке",
+    "errors": []
+  },
+  {
+    "role": "student",
+    "path": "student/thread/example-invite",
+    "w": 1366,
+    "h": 768,
+    "heading": "Стажёр по тестированию",
+    "errors": []
+  },
+  {
+    "role": "student",
+    "path": "student/saved",
+    "w": 1366,
+    "h": 768,
+    "heading": "Избранное",
+    "errors": []
+  },
+  {
+    "role": "student",
+    "path": "student/notifications",
+    "w": 1366,
+    "h": 768,
+    "heading": "Уведомления",
+    "errors": []
+  },
+  {
+    "role": "student",
+    "path": "student/settings",
+    "w": 1366,
+    "h": 768,
+    "heading": "Настройки",
+    "errors": []
+  },
+  {
+    "role": "student",
+    "path": "student/approval",
+    "w": 1366,
+    "h": 768,
+    "heading": "Статус проверки",
+    "errors": []
+  },
+  {
+    "role": "student",
+    "path": "student/preview",
+    "w": 1366,
+    "h": 768,
+    "heading": "Айгерим Сеитова",
+    "errors": []
+  },
+  {
+    "role": "student",
+    "path": "student/project-edit/campus",
+    "w": 1366,
+    "h": 768,
+    "heading": "Редактирование проекта",
+    "errors": []
+  },
+  {
+    "role": "company",
+    "path": "company",
+    "w": 1366,
+    "h": 768,
+    "heading": "Orda Tech",
+    "errors": []
+  },
+  {
+    "role": "company",
+    "path": "company/profile",
+    "w": 1366,
+    "h": 768,
+    "heading": "Профиль компании",
+    "errors": []
+  },
+  {
+    "role": "company",
+    "path": "company/edit",
+    "w": 1366,
+    "h": 768,
+    "heading": "Редактирование компании",
+    "errors": []
+  },
+  {
+    "role": "company",
+    "path": "company/students",
+    "w": 1366,
+    "h": 768,
+    "heading": "Найти студентов",
+    "errors": []
+  },
+  {
+    "role": "company",
+    "path": "company/student/aigerim",
+    "w": 1366,
+    "h": 768,
+    "heading": "Айгерим Сеитова",
+    "errors": []
+  },
+  {
+    "role": "company",
+    "path": "company/project/campus",
+    "w": 1366,
+    "h": 768,
+    "heading": "Расписание колледжа",
+    "errors": []
+  },
+  {
+    "role": "company",
+    "path": "company/saved",
+    "w": 1366,
+    "h": 768,
+    "heading": "Избранные студенты",
+    "errors": []
+  },
+  {
+    "role": "company",
+    "path": "company/offers",
+    "w": 1366,
+    "h": 768,
+    "heading": "Мои предложения",
+    "errors": []
+  },
+  {
+    "role": "company",
+    "path": "company/offer/frontend",
+    "w": 1366,
+    "h": 768,
+    "heading": "Frontend-стажёр",
+    "errors": []
+  },
+  {
+    "role": "company",
+    "path": "company/offer-edit",
+    "w": 1366,
+    "h": 768,
+    "heading": "Создать предложение",
+    "errors": []
+  },
+  {
+    "role": "company",
+    "path": "company/applications",
+    "w": 1366,
+    "h": 768,
+    "heading": "Отклики студентов",
+    "errors": []
+  },
+  {
+    "role": "company",
+    "path": "company/invitations",
+    "w": 1366,
+    "h": 768,
+    "heading": "Отправленные приглашения",
+    "errors": []
+  },
+  {
+    "role": "company",
+    "path": "company/thread/example-apply",
+    "w": 1366,
+    "h": 768,
+    "heading": "Практикант по вёрстке",
+    "errors": []
+  },
+  {
+    "role": "company",
+    "path": "company/notifications",
+    "w": 1366,
+    "h": 768,
+    "heading": "Уведомления",
+    "errors": []
+  },
+  {
+    "role": "company",
+    "path": "company/settings",
+    "w": 1366,
+    "h": 768,
+    "heading": "Настройки",
+    "errors": []
+  },
+  {
+    "role": "company",
+    "path": "company/approval",
+    "w": 1366,
+    "h": 768,
+    "heading": "Статус проверки",
+    "errors": []
+  },
+  {
+    "role": "company",
+    "path": "company/preview",
+    "w": 1366,
+    "h": 768,
+    "heading": "Предпросмотр компании",
+    "errors": []
+  },
+  {
+    "role": "company",
+    "path": "company/offer-edit/frontend",
+    "w": 1366,
+    "h": 768,
+    "heading": "Редактирование предложения",
+    "errors": []
+  },
+  {
+    "role": "coordinator",
+    "path": "coordinator",
+    "w": 1366,
+    "h": 768,
+    "heading": "Обзор колледжа",
+    "errors": []
+  },
+  {
+    "role": "coordinator",
+    "path": "coordinator/students",
+    "w": 1366,
+    "h": 768,
+    "heading": "Студенты",
+    "errors": []
+  },
+  {
+    "role": "coordinator",
+    "path": "coordinator/record/arina",
+    "w": 1366,
+    "h": 768,
+    "heading": "Арина Беловодова",
+    "errors": []
+  },
+  {
+    "role": "coordinator",
+    "path": "coordinator/companies",
+    "w": 1366,
+    "h": 768,
+    "heading": "Компании",
+    "errors": []
+  },
+  {
+    "role": "coordinator",
+    "path": "coordinator/company/delta",
+    "w": 1366,
+    "h": 768,
+    "heading": "Delta Insights",
+    "errors": []
+  },
+  {
+    "role": "coordinator",
+    "path": "coordinator/offers",
+    "w": 1366,
+    "h": 768,
+    "heading": "Предложения",
+    "errors": []
+  },
+  {
+    "role": "coordinator",
+    "path": "coordinator/offer/data",
+    "w": 1366,
+    "h": 768,
+    "heading": "Стажёр по аналитике данных",
+    "errors": []
+  },
+  {
+    "role": "coordinator",
+    "path": "coordinator/complaints",
+    "w": 1366,
+    "h": 768,
+    "heading": "Жалобы",
+    "errors": []
+  },
+  {
+    "role": "coordinator",
+    "path": "coordinator/complaint/hours",
+    "w": 1366,
+    "h": 768,
+    "heading": "График в описании предложения",
+    "errors": []
+  },
+  {
+    "role": "coordinator",
+    "path": "coordinator/stats",
+    "w": 1366,
+    "h": 768,
+    "heading": "Статистика",
+    "errors": []
+  },
+  {
+    "role": "coordinator",
+    "path": "coordinator/reference",
+    "w": 1366,
+    "h": 768,
+    "heading": "Справочники",
+    "errors": []
+  },
+  {
+    "role": "public",
+    "path": "",
+    "w": 390,
+    "h": 844,
+    "heading": "Начни карьерувместес колледжем.",
+    "errors": []
+  },
+  {
+    "role": "public",
+    "path": "offers",
+    "w": 390,
+    "h": 844,
+    "heading": "Вакансии, стажировкии практика",
+    "errors": []
+  },
+  {
+    "role": "public",
+    "path": "offers/frontend",
+    "w": 390,
+    "h": 844,
+    "heading": "Frontend-стажёр",
+    "errors": []
+  },
+  {
+    "role": "public",
+    "path": "offers/html",
+    "w": 390,
+    "h": 844,
+    "heading": "Практикант по вёрстке",
+    "errors": []
+  },
+  {
+    "role": "public",
+    "path": "companies",
+    "w": 390,
+    "h": 844,
+    "heading": "Компании-партнёры",
+    "errors": []
+  },
+  {
+    "role": "public",
+    "path": "companies/orda",
+    "w": 390,
+    "h": 844,
+    "heading": "Компания-партнёр",
+    "errors": []
+  },
+  {
+    "role": "public",
+    "path": "about",
+    "w": 390,
+    "h": 844,
+    "heading": "О платформе",
+    "errors": []
+  },
+  {
+    "role": "public",
+    "path": "help",
+    "w": 390,
+    "h": 844,
+    "heading": "Помощь и контакты",
+    "errors": []
+  },
+  {
+    "role": "public",
+    "path": "rules",
+    "w": 390,
+    "h": 844,
+    "heading": "Правила использования",
+    "errors": []
+  },
+  {
+    "role": "public",
+    "path": "privacy",
+    "w": 390,
+    "h": 844,
+    "heading": "Политика конфиденциальности",
+    "errors": []
+  },
+  {
+    "role": "public",
+    "path": "login",
+    "w": 390,
+    "h": 844,
+    "heading": "Вход",
+    "errors": []
+  },
+  {
+    "role": "public",
+    "path": "register",
+    "w": 390,
+    "h": 844,
+    "heading": "Выберите роль",
+    "errors": []
+  },
+  {
+    "role": "public",
+    "path": "register/student",
+    "w": 390,
+    "h": 844,
+    "heading": "Регистрация студента",
+    "errors": []
+  },
+  {
+    "role": "public",
+    "path": "register/company",
+    "w": 390,
+    "h": 844,
+    "heading": "Регистрация компании",
+    "errors": []
+  },
+  {
+    "role": "public",
+    "path": "recovery",
+    "w": 390,
+    "h": 844,
+    "heading": "Восстановление пароля",
+    "errors": []
+  },
+  {
+    "role": "public",
+    "path": "verify",
+    "w": 390,
+    "h": 844,
+    "heading": "Подтвердите электронную почту",
+    "errors": []
+  },
+  {
+    "role": "public",
+    "path": "verify/expired",
+    "w": 390,
+    "h": 844,
+    "heading": "Ссылка устарела",
+    "errors": []
+  },
+  {
+    "role": "public",
+    "path": "verify/change",
+    "w": 390,
+    "h": 844,
+    "heading": "Изменить почту",
+    "errors": []
+  },
+  {
+    "role": "public",
+    "path": "recovery/sent",
+    "w": 390,
+    "h": 844,
+    "heading": "Проверьте почту",
+    "errors": []
+  },
+  {
+    "role": "public",
+    "path": "recovery/reset",
+    "w": 390,
+    "h": 844,
+    "heading": "Установите новый пароль",
+    "errors": []
+  },
+  {
+    "role": "public",
+    "path": "map",
+    "w": 390,
+    "h": 844,
+    "heading": "Карта прототипа",
+    "errors": []
+  },
+  {
+    "role": "public",
+    "path": "components",
+    "w": 390,
+    "h": 844,
+    "heading": "Компоненты и состояния",
+    "errors": []
+  },
+  {
+    "role": "public",
+    "path": "offers?state=loading",
+    "w": 390,
+    "h": 844,
+    "heading": "Вакансии, стажировкии практика",
+    "errors": []
+  },
+  {
+    "role": "public",
+    "path": "offers?state=error",
+    "w": 390,
+    "h": 844,
+    "heading": "Вакансии, стажировкии практика",
+    "errors": []
+  },
+  {
+    "role": "public",
+    "path": "offers?state=empty-list",
+    "w": 390,
+    "h": 844,
+    "heading": "Вакансии, стажировкии практика",
+    "errors": []
+  },
+  {
+    "role": "public",
+    "path": "offers?state=empty",
+    "w": 390,
+    "h": 844,
+    "heading": "Вакансии, стажировкии практика",
+    "errors": []
+  },
+  {
+    "role": "student",
+    "path": "student",
+    "w": 390,
+    "h": 844,
+    "heading": "Привет, Айгерим",
+    "errors": []
+  },
+  {
+    "role": "student",
+    "path": "student/profile",
+    "w": 390,
+    "h": 844,
+    "heading": "Айгерим Сеитова",
+    "errors": []
+  },
+  {
+    "role": "student",
+    "path": "student/resume",
+    "w": 390,
+    "h": 844,
+    "heading": "Редактирование резюме",
+    "errors": []
+  },
+  {
+    "role": "student",
+    "path": "student/portfolio",
+    "w": 390,
+    "h": 844,
+    "heading": "Мои проекты",
+    "errors": []
+  },
+  {
+    "role": "student",
+    "path": "student/project-edit",
+    "w": 390,
+    "h": 844,
+    "heading": "Новый проект",
+    "errors": []
+  },
+  {
+    "role": "student",
+    "path": "student/project/campus",
+    "w": 390,
+    "h": 844,
+    "heading": "Расписание колледжа",
+    "errors": []
+  },
+  {
+    "role": "student",
+    "path": "student/applications",
+    "w": 390,
+    "h": 844,
+    "heading": "Мои отклики",
+    "errors": []
+  },
+  {
+    "role": "student",
+    "path": "student/invitations",
+    "w": 390,
+    "h": 844,
+    "heading": "Приглашения",
+    "errors": []
+  },
+  {
+    "role": "student",
+    "path": "student/thread/example-apply",
+    "w": 390,
+    "h": 844,
+    "heading": "Практикант по вёрстке",
+    "errors": []
+  },
+  {
+    "role": "student",
+    "path": "student/thread/example-invite",
+    "w": 390,
+    "h": 844,
+    "heading": "Стажёр по тестированию",
+    "errors": []
+  },
+  {
+    "role": "student",
+    "path": "student/saved",
+    "w": 390,
+    "h": 844,
+    "heading": "Избранное",
+    "errors": []
+  },
+  {
+    "role": "student",
+    "path": "student/notifications",
+    "w": 390,
+    "h": 844,
+    "heading": "Уведомления",
+    "errors": []
+  },
+  {
+    "role": "student",
+    "path": "student/settings",
+    "w": 390,
+    "h": 844,
+    "heading": "Настройки",
+    "errors": []
+  },
+  {
+    "role": "student",
+    "path": "student/approval",
+    "w": 390,
+    "h": 844,
+    "heading": "Статус проверки",
+    "errors": []
+  },
+  {
+    "role": "student",
+    "path": "student/preview",
+    "w": 390,
+    "h": 844,
+    "heading": "Айгерим Сеитова",
+    "errors": []
+  },
+  {
+    "role": "student",
+    "path": "student/project-edit/campus",
+    "w": 390,
+    "h": 844,
+    "heading": "Редактирование проекта",
+    "errors": []
+  },
+  {
+    "role": "company",
+    "path": "company",
+    "w": 390,
+    "h": 844,
+    "heading": "Orda Tech",
+    "errors": []
+  },
+  {
+    "role": "company",
+    "path": "company/profile",
+    "w": 390,
+    "h": 844,
+    "heading": "Профиль компании",
+    "errors": []
+  },
+  {
+    "role": "company",
+    "path": "company/edit",
+    "w": 390,
+    "h": 844,
+    "heading": "Редактирование компании",
+    "errors": []
+  },
+  {
+    "role": "company",
+    "path": "company/students",
+    "w": 390,
+    "h": 844,
+    "heading": "Найти студентов",
+    "errors": []
+  },
+  {
+    "role": "company",
+    "path": "company/student/aigerim",
+    "w": 390,
+    "h": 844,
+    "heading": "Айгерим Сеитова",
+    "errors": []
+  },
+  {
+    "role": "company",
+    "path": "company/project/campus",
+    "w": 390,
+    "h": 844,
+    "heading": "Расписание колледжа",
+    "errors": []
+  },
+  {
+    "role": "company",
+    "path": "company/saved",
+    "w": 390,
+    "h": 844,
+    "heading": "Избранные студенты",
+    "errors": []
+  },
+  {
+    "role": "company",
+    "path": "company/offers",
+    "w": 390,
+    "h": 844,
+    "heading": "Мои предложения",
+    "errors": []
+  },
+  {
+    "role": "company",
+    "path": "company/offer/frontend",
+    "w": 390,
+    "h": 844,
+    "heading": "Frontend-стажёр",
+    "errors": []
+  },
+  {
+    "role": "company",
+    "path": "company/offer-edit",
+    "w": 390,
+    "h": 844,
+    "heading": "Создать предложение",
+    "errors": []
+  },
+  {
+    "role": "company",
+    "path": "company/applications",
+    "w": 390,
+    "h": 844,
+    "heading": "Отклики студентов",
+    "errors": []
+  },
+  {
+    "role": "company",
+    "path": "company/invitations",
+    "w": 390,
+    "h": 844,
+    "heading": "Отправленные приглашения",
+    "errors": []
+  },
+  {
+    "role": "company",
+    "path": "company/thread/example-apply",
+    "w": 390,
+    "h": 844,
+    "heading": "Практикант по вёрстке",
+    "errors": []
+  },
+  {
+    "role": "company",
+    "path": "company/notifications",
+    "w": 390,
+    "h": 844,
+    "heading": "Уведомления",
+    "errors": []
+  },
+  {
+    "role": "company",
+    "path": "company/settings",
+    "w": 390,
+    "h": 844,
+    "heading": "Настройки",
+    "errors": []
+  },
+  {
+    "role": "company",
+    "path": "company/approval",
+    "w": 390,
+    "h": 844,
+    "heading": "Статус проверки",
+    "errors": []
+  },
+  {
+    "role": "company",
+    "path": "company/preview",
+    "w": 390,
+    "h": 844,
+    "heading": "Предпросмотр компании",
+    "errors": []
+  },
+  {
+    "role": "company",
+    "path": "company/offer-edit/frontend",
+    "w": 390,
+    "h": 844,
+    "heading": "Редактирование предложения",
+    "errors": []
+  },
+  {
+    "role": "coordinator",
+    "path": "coordinator",
+    "w": 390,
+    "h": 844,
+    "heading": "Обзор колледжа",
+    "errors": []
+  },
+  {
+    "role": "coordinator",
+    "path": "coordinator/students",
+    "w": 390,
+    "h": 844,
+    "heading": "Студенты",
+    "errors": []
+  },
+  {
+    "role": "coordinator",
+    "path": "coordinator/record/arina",
+    "w": 390,
+    "h": 844,
+    "heading": "Арина Беловодова",
+    "errors": []
+  },
+  {
+    "role": "coordinator",
+    "path": "coordinator/companies",
+    "w": 390,
+    "h": 844,
+    "heading": "Компании",
+    "errors": []
+  },
+  {
+    "role": "coordinator",
+    "path": "coordinator/company/delta",
+    "w": 390,
+    "h": 844,
+    "heading": "Delta Insights",
+    "errors": []
+  },
+  {
+    "role": "coordinator",
+    "path": "coordinator/offers",
+    "w": 390,
+    "h": 844,
+    "heading": "Предложения",
+    "errors": []
+  },
+  {
+    "role": "coordinator",
+    "path": "coordinator/offer/data",
+    "w": 390,
+    "h": 844,
+    "heading": "Стажёр по аналитике данных",
+    "errors": []
+  },
+  {
+    "role": "coordinator",
+    "path": "coordinator/complaints",
+    "w": 390,
+    "h": 844,
+    "heading": "Жалобы",
+    "errors": []
+  },
+  {
+    "role": "coordinator",
+    "path": "coordinator/complaint/hours",
+    "w": 390,
+    "h": 844,
+    "heading": "График в описании предложения",
+    "errors": []
+  },
+  {
+    "role": "coordinator",
+    "path": "coordinator/stats",
+    "w": 390,
+    "h": 844,
+    "heading": "Статистика",
+    "errors": []
+  },
+  {
+    "role": "coordinator",
+    "path": "coordinator/reference",
+    "w": 390,
+    "h": 844,
+    "heading": "Справочники",
+    "errors": []
+  },
+  {
+    "role": "public",
+    "path": "",
+    "w": 768,
+    "h": 1024,
+    "heading": "Начни карьерувместес колледжем.",
+    "errors": []
+  },
+  {
+    "role": "public",
+    "path": "offers",
+    "w": 768,
+    "h": 1024,
+    "heading": "Вакансии, стажировкии практика",
+    "errors": []
+  },
+  {
+    "role": "student",
+    "path": "student/profile",
+    "w": 768,
+    "h": 1024,
+    "heading": "Айгерим Сеитова",
+    "errors": []
+  },
+  {
+    "role": "student",
+    "path": "student/resume",
+    "w": 768,
+    "h": 1024,
+    "heading": "Редактирование резюме",
+    "errors": []
+  },
+  {
+    "role": "student",
+    "path": "student/portfolio",
+    "w": 768,
+    "h": 1024,
+    "heading": "Мои проекты",
+    "errors": []
+  },
+  {
+    "role": "public",
+    "path": "",
+    "w": 1920,
+    "h": 1080,
+    "heading": "Начни карьерувместес колледжем.",
+    "errors": []
+  },
+  {
+    "role": "public",
+    "path": "offers",
+    "w": 1920,
+    "h": 1080,
+    "heading": "Вакансии, стажировкии практика",
+    "errors": []
+  },
+  {
+    "role": "student",
+    "path": "student/profile",
+    "w": 1920,
+    "h": 1080,
+    "heading": "Айгерим Сеитова",
+    "errors": []
+  },
+  {
+    "role": "student",
+    "path": "student/resume",
+    "w": 1920,
+    "h": 1080,
+    "heading": "Редактирование резюме",
+    "errors": []
+  },
+  {
+    "role": "student",
+    "path": "student/portfolio",
+    "w": 1920,
+    "h": 1080,
+    "heading": "Мои проекты",
+    "errors": []
+  },
+  {
+    "role": "public",
+    "path": "",
+    "w": 360,
+    "h": 800,
+    "heading": "Начни карьерувместес колледжем.",
+    "errors": []
+  },
+  {
+    "role": "public",
+    "path": "offers",
+    "w": 360,
+    "h": 800,
+    "heading": "Вакансии, стажировкии практика",
+    "errors": []
+  },
+  {
+    "role": "student",
+    "path": "student/profile",
+    "w": 360,
+    "h": 800,
+    "heading": "Айгерим Сеитова",
+    "errors": []
+  },
+  {
+    "role": "student",
+    "path": "student/resume",
+    "w": 360,
+    "h": 800,
+    "heading": "Редактирование резюме",
+    "errors": []
+  },
+  {
+    "role": "student",
+    "path": "student/portfolio",
+    "w": 360,
+    "h": 800,
+    "heading": "Мои проекты",
+    "errors": []
+  },
+  {
+    "role": "public",
+    "path": "",
+    "w": 2560,
+    "h": 1440,
+    "heading": "Начни карьерувместес колледжем.",
+    "errors": []
+  },
+  {
+    "role": "public",
+    "path": "offers",
+    "w": 2560,
+    "h": 1440,
+    "heading": "Вакансии, стажировкии практика",
+    "errors": []
+  },
+  {
+    "role": "student",
+    "path": "student/profile",
+    "w": 2560,
+    "h": 1440,
+    "heading": "Айгерим Сеитова",
+    "errors": []
+  },
+  {
+    "role": "student",
+    "path": "student/resume",
+    "w": 2560,
+    "h": 1440,
+    "heading": "Редактирование резюме",
+    "errors": []
+  },
+  {
+    "role": "student",
+    "path": "student/portfolio",
+    "w": 2560,
+    "h": 1440,
+    "heading": "Мои проекты",
+    "errors": []
+  }
+]
