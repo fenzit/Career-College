@@ -1,0 +1,43 @@
+<!doctype html><meta charset="utf-8"><style>body{margin:0}iframe{border:0;display:block}</style><pre id="report"></pre><script>
+const sizes=[[1366,768],[390,844],[768,1024],[1920,1080],[360,800],[2560,1440]];
+const result=[];
+const delay=ms=>new Promise(r=>setTimeout(r,ms));
+async function frame(w,h){
+ const f=document.createElement('iframe');f.width=w;f.height=h;f.src='../site/index.html';const p=new Promise(r=>{f.onload=r;setTimeout(r,2000)});document.body.append(f);await p;return f;
+}
+async function testRoute(f,role,path,w,h){
+ const win=f.contentWindow,d=f.contentDocument,errors=[];
+ function check(v,msg){if(!v)errors.push(msg)}
+ win.eval('state=structuredClone(DEMO);state.role='+JSON.stringify(role==='public'?'guest':role)+';dirty=false;nextAfterLogin=""');
+ if(path.startsWith('verify'))win.eval("state.pendingAccount={role:'student',data:{email:'dana.demo@example.com'}}");
+ win.location.hash='#/'+path;await delay(40);
+ win.eval('readRoute();render()');await delay(30);
+ check(d.documentElement.scrollWidth<=win.innerWidth,'horizontal overflow '+d.documentElement.scrollWidth+'/'+win.innerWidth);
+ const h1=d.querySelector('main h1')?.textContent;
+ check(!!h1,'heading missing');check(!h1?.includes('Страница не найдена'),'not found');check(!h1?.includes('У вас нет доступа'),'role gate');
+ check([...d.images].every(i=>i.complete&&i.naturalWidth),'broken image');
+ const record={role,path,w,h,heading:h1,errors};
+ if(path==='student/profile'){
+  check(d.querySelector('.bp-profile-layout')&&d.querySelector('.bp-profile-aside'),'profile layout missing');
+  check(d.querySelectorAll('.tabs button').length===3,'missing tabs');
+  check(d.querySelector('a[href="#/student/resume"]'),'edit missing');
+  check(d.querySelector('main').textContent.includes('Настройки поиска'),'missing search status');
+ }
+ if(path==='student/resume'){check(d.querySelectorAll('[data-bp-record-kind]').length===4,'repeatable groups missing');}
+ return record;
+}
+(async()=>{
+ const f=await frame(...sizes[0]),win=f.contentWindow,d=f.contentDocument;
+ let paths=win.eval('paths');
+ paths.public.push(['Карта','map'],['Компоненты','components'],['Загрузка','offers?state=loading'],['Ошибка','offers?state=error'],['Пустой каталог','offers?state=empty-list'],['Нет результатов','offers?state=empty']);
+ f.remove();
+ for(const [w,h] of sizes){
+ const f=await frame(w,h);
+ for(const [role,items] of Object.entries(paths)){for(const [name,path] of items){
+ if(w!==1366&&w!==390&&!['','offers','student/profile','student/resume','student/portfolio'].includes(path))continue;
+ try{result.push(await testRoute(f,role,path,w,h));}catch(e){result.push({role,path,w,h,errors:[String(e)]});}
+ document.querySelector('#report').textContent=JSON.stringify(result);
+ }}f.remove();}
+ document.body.dataset.done='true';
+})().catch(e=>document.querySelector('#report').textContent=JSON.stringify({fatal:String(e),result}));
+</script>
